@@ -38,9 +38,9 @@ const categories = ['All Regions', 'Banjul', 'KMC', 'West Coast', 'North Bank'];
 
 export default function Coverage() {
     return (
-        <section className="py-20 px-6  bg-white/95">
+        <section className="py-16 md:py-20 px-4 md:px-6 bg-white/95">
             <div className='max-w-7xl mx-auto'>
-                <div className=" flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+                <div className=" flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 mb-12">
                     <div className="space-y-4">
                         <h2 className="text-4xl md:text-5xl font-bold text-secondary">
                             Our Serving Areas
@@ -50,7 +50,7 @@ export default function Coverage() {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+                    <div className="flex flex-wrap items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
                         {categories.map((cat, i) => (
                             <button
                                 key={cat}
@@ -60,9 +60,6 @@ export default function Coverage() {
                                 {cat}
                             </button>
                         ))}
-                        <button className="p-2.5 rounded-full bg-gray-50 text-secondary hover:bg-gray-100 transition-all ml-2">
-                            <ChevronRight className="w-5 h-5" />
-                        </button>
                     </div>
                 </div>
 
@@ -79,8 +76,8 @@ export default function Coverage() {
                             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
 
                             {/* Text Overlay Content */}
-                            <div className="absolute bottom-0 left-0 p-8 w-full translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                                <h3 className="text-3xl font-bold text-white mb-2">
+                            <div className="absolute bottom-0 left-0 p-6 md:p-8 w-full translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
                                     {loc.name}
                                 </h3>
                                 <div className="flex items-center justify-between">

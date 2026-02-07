@@ -40,14 +40,14 @@ export default function ContactSection() {
     };
 
     return (
-        <section className="py-24 bg-white/95 overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="grid lg:grid-cols-2 gap-20 items-start mb-20">
+        <section className="py-16 md:py-24 bg-white/95 overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 md:px-6">
+                <div className="grid lg:grid-cols-2 gap-12 md:gap-20 items-start mb-20">
                     {/* Left Side: Text and Details */}
                     <div className="space-y-10">
                         <div className="space-y-6">
                             <span className="text-primary font-bold tracking-widest text-sm uppercase">/ get in touch /</span>
-                            <h2 className="text-5xl md:text-6xl font-bold text-secondary leading-tight">
+                            <h2 className="text-4xl md:text-6xl font-bold text-secondary leading-tight">
                                 We are always ready to help you and answer your questions
                             </h2>
                             <p className="text-gray-500 text-lg leading-relaxed max-w-lg">
@@ -55,7 +55,7 @@ export default function ContactSection() {
                             </p>
                         </div>
 
-                        <div className="grid sm:grid-cols-2 gap-10 pt-6">
+                        <div className="grid grid-cols-2 gap-10 pt-6">
                             <div className="space-y-4">
                                 <h3 className="text-xl font-bold text-secondary">Call Center</h3>
                                 <p className="text-gray-500 font-medium">+220 215 0303</p>
@@ -83,7 +83,7 @@ export default function ContactSection() {
                     </div>
 
                     {/* Right Side: Form */}
-                    <div className="bg-gray-50/50 h-full p-10 md:p-12 rounded-xl border border-gray-100 ">
+                    <div className="bg-[#E8E8E8] h-full p-6 md:p-12 rounded-xl border border-gray-100 ">
                         <div className="space-y-6 mb-10">
                             <h3 className="text-3xl font-bold text-secondary">Get In Touch</h3>
                             <p className="text-gray-500">
@@ -139,7 +139,7 @@ export default function ContactSection() {
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="flex items-center gap-3 px-8 py-4 bg-secondary text-white rounded-xl font-bold hover:bg-black transition-all hover:scale-105 group disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="flex justify-center w-full items-center gap-3 px-8 py-4 bg-secondary text-white rounded-xl font-bold transition-all hover:scale-105 group disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 <span className={`w-2 h-2 bg-primary rounded-full ${isSubmitting ? 'animate-ping' : 'group-hover:animate-pulse'}`}></span>
                                 {isSubmitting ? 'Redirecting to WhatsApp...' : 'Send via WhatsApp'}

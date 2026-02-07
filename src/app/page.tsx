@@ -11,7 +11,7 @@ export default function Home() {
     <main className="min-h-screen bg-transparent relative text-secondary">
       <Header />
       <Hero />
-      <BrandCarousel />
+      {/* <BrandCarousel /> */}
       <Features />
       <Coverage />
       <ContactSection />

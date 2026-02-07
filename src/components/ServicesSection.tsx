@@ -41,17 +41,17 @@ export default function ServicesSection() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                     {services.map((service, index) => (
-                        <div key={index} className="bg-white rounded-[2.5rem] overflow-hidden shadow-lg shadow-gray-200/50 hover:-translate-y-2 transition-transform h-full flex flex-col">
+                        <div key={index} className="bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-lg shadow-gray-200/50 hover:-translate-y-2 transition-transform h-full flex flex-col">
                             <div className="aspect-video bg-gray-100 flex items-center justify-center relative overflow-hidden group">
                                 <div className="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors" />
                                 <span className="text-4xl font-bold text-primary opacity-20 group-hover:scale-125 transition-transform">OD</span>
                             </div>
 
-                            <div className="p-8 flex flex-col flex-1 gap-4">
+                            <div className="p-6 md:p-8 flex flex-col flex-1 gap-4">
                                 <div className="flex justify-between items-start">
-                                    <h3 className="text-xl font-extrabold text-secondary leading-tight">{service.title}</h3>
+                                    <h3 className="text-lg md:text-xl font-extrabold text-secondary leading-tight">{service.title}</h3>
                                     <span className="text-primary font-bold">{service.description}</span>
                                 </div>
 
