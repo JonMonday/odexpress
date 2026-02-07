@@ -1,8 +1,44 @@
 'use client';
 
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube } from 'lucide-react';
+import { useState } from 'react';
+import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, Send } from 'lucide-react';
 
 export default function ContactSection() {
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+    });
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+
+        // Format the message for WhatsApp
+        const text = `*New Lead from OD Express Website*%0A%0A` +
+            `*Name:* ${formData.name}%0A` +
+            `*Email:* ${formData.email}%0A` +
+            `*Subject:* ${formData.subject}%0A` +
+            `*Message:* ${formData.message}`;
+
+        // Redirect to WhatsApp (+220 3591788)
+        const whatsappUrl = `https://wa.me/2203591788?text=${text}`;
+
+        // Small delay for UI feedback
+        setTimeout(() => {
+            window.open(whatsappUrl, '_blank');
+            setIsSubmitting(false);
+        }, 800);
+    };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { id, value } = e.target;
+        setFormData(prev => ({ ...prev, [id]: value }));
+    };
+
     return (
         <section className="py-24 bg-white/95 overflow-hidden">
             <div className="max-w-7xl mx-auto px-6">
@@ -51,42 +87,62 @@ export default function ContactSection() {
                         <div className="space-y-6 mb-10">
                             <h3 className="text-3xl font-bold text-secondary">Get In Touch</h3>
                             <p className="text-gray-500">
-                                Define your goals and identify areas where OD Express can add value to your business.
+                                Send us a message and we'll get back to you immediately via WhatsApp.
                             </p>
                         </div>
 
-                        <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                        <form className="space-y-6" onSubmit={handleSubmit}>
                             <div className="space-y-1">
                                 <input
+                                    id="name"
                                     type="text"
+                                    required
                                     placeholder="Full name"
+                                    value={formData.name}
+                                    onChange={handleChange}
                                     className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors text-secondary placeholder:text-gray-400"
                                 />
                             </div>
                             <div className="space-y-1">
                                 <input
+                                    id="email"
                                     type="email"
+                                    required
                                     placeholder="Email"
+                                    value={formData.email}
+                                    onChange={handleChange}
                                     className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors text-secondary placeholder:text-gray-400"
                                 />
                             </div>
                             <div className="space-y-1">
                                 <input
+                                    id="subject"
                                     type="text"
+                                    required
                                     placeholder="Subject"
+                                    value={formData.subject}
+                                    onChange={handleChange}
                                     className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors text-secondary placeholder:text-gray-400"
                                 />
                             </div>
                             <div className="space-y-1">
                                 <textarea
+                                    id="message"
                                     placeholder="Message"
+                                    required
                                     rows={4}
+                                    value={formData.message}
+                                    onChange={handleChange}
                                     className="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-primary transition-colors text-secondary placeholder:text-gray-400 resize-none"
                                 ></textarea>
                             </div>
-                            <button className="flex items-center gap-3 px-8 py-4 bg-secondary text-white rounded-xl font-bold hover:bg-black transition-all hover:scale-105 group">
-                                <span className="w-2 h-2 bg-primary rounded-full group-hover:animate-pulse"></span>
-                                Send a message
+                            <button
+                                type="submit"
+                                disabled={isSubmitting}
+                                className="flex items-center gap-3 px-8 py-4 bg-secondary text-white rounded-xl font-bold hover:bg-black transition-all hover:scale-105 group disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <span className={`w-2 h-2 bg-primary rounded-full ${isSubmitting ? 'animate-ping' : 'group-hover:animate-pulse'}`}></span>
+                                {isSubmitting ? 'Redirecting to WhatsApp...' : 'Send via WhatsApp'}
                             </button>
                         </form>
                     </div>
